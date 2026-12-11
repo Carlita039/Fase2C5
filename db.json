@@ -323,5 +323,6 @@
       "email": "user_a6a394df25@example.test",
       "telefono": "+593 00 000 0000"
     }
-  ]
+  ],
+  "pedidos": []
 }

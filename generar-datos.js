@@ -91,6 +91,7 @@ const db = {
   categorias: CATEGORIAS.map(({ id, nombre }) => ({ id, nombre })),
   productos,
   clientes,
+  pedidos: [], // colección vacía: la app y los tests crean pedidos aquí
 };
 
 const destino = path.join(__dirname, 'db.json');

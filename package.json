@@ -4,6 +4,7 @@
   "description": "Proyecto Dia 3 - Azure DevOps: pipeline, smoke tests y prueba de carga sobre la app Tienda",
   "type": "module",
   "scripts": {
+    "start": "node server.js",
     "smoke": "node tests/smoke-api.js",
     "carga": "node tests/carga-simple.js",
     "todo": "node tests/smoke-api.js && node tests/carga-simple.js"
@@ -18,6 +19,7 @@
   "author": "Lite Thinking University of Technology",
   "license": "MIT",
   "dependencies": {
-    "@faker-js/faker": "^10.6.0"
+    "@faker-js/faker": "^10.6.0",
+    "json-server": "0.17.4"
   }
 }
