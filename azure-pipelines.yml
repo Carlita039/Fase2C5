@@ -1,0 +1,185 @@
+# azure-pipelines.yml
+# Build -> SmokeTests (GATE 1) -> LoadTest (GATE 2: SLA) -> Deploy
+# Si un stage falla, los siguientes NO se ejecutan (dependsOn + condition: succeeded()).
+
+trigger:
+  branches:
+    include: [main, master]
+
+pr: none
+
+# Parámetros en tiempo de ejecución: al pulsar "Run pipeline" puedes cambiarlos.
+# Para demostrar el gate en ROJO: ejecuta con p95Ms = 1.
+parameters:
+  - name: p95Ms
+    displayName: 'SLA - p95 máximo (ms)'
+    type: number
+    default: 800
+  - name: maxErrorPct
+    displayName: 'SLA - error máximo (%)'
+    type: number
+    default: 1
+  - name: loadDurationS
+    displayName: 'Duración de la prueba de carga (s)'
+    type: number
+    default: 20
+  - name: virtualUsers
+    displayName: 'Usuarios virtuales concurrentes'
+    type: number
+    default: 20
+
+variables:
+  NODE_VERSION: '20.x'
+  # Carpeta del proyecto dentro del repo ('.' si package.json está en la raíz).
+  # Ejemplo para tu repo: 'Sesion 3/tienda-azure'
+  APP_DIR: '.'
+  PORT: 3000
+  BASE_URL: 'http://localhost:3000'
+  # Rutas de la API (ajústalas a tu app)
+  HEALTH_PATH: '/health'
+  CATALOG_PATH: '/productos'
+  ORDERS_PATH: '/pedidos'
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+stages:
+  # ===================================================================
+  # STAGE 1 - BUILD
+  # ===================================================================
+  - stage: Build
+    displayName: '1. Build'
+    jobs:
+      - job: Build
+        displayName: 'Instalar, generar datos y empaquetar'
+        steps:
+          - task: NodeTool@0
+            displayName: 'Instalar Node $(NODE_VERSION)'
+            inputs:
+              versionSpec: $(NODE_VERSION)
+
+          - script: npm ci
+            displayName: 'npm ci'
+            workingDirectory: $(APP_DIR)
+
+          # Los datos NO se versionan: el pipeline los regenera (semilla fija).
+          - script: node generar-datos.js
+            displayName: 'Generar db.json (semilla fija)'
+            workingDirectory: $(APP_DIR)
+
+          - script: npm run build --if-present
+            displayName: 'npm run build (si existe)'
+            workingDirectory: $(APP_DIR)
+
+          - publish: $(System.DefaultWorkingDirectory)
+            displayName: 'Publicar artefacto'
+            artifact: app
+
+  # ===================================================================
+  # STAGE 2 - SMOKE TESTS  (QUALITY GATE 1)
+  # ===================================================================
+  - stage: SmokeTests
+    displayName: '2. Smoke Tests (GATE 1)'
+    dependsOn: Build
+    condition: succeeded()
+    jobs:
+      - job: Smoke
+        displayName: 'Health, catálogo y crear pedido'
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: $(NODE_VERSION)
+
+          - download: current
+            artifact: app
+
+          - script: npm ci
+            displayName: 'npm ci'
+            workingDirectory: $(Pipeline.Workspace)/app/$(APP_DIR)
+
+          - script: |
+              nohup npm start > app.log 2>&1 &
+              echo "App iniciada en segundo plano"
+            displayName: 'Arrancar la app'
+            workingDirectory: $(Pipeline.Workspace)/app/$(APP_DIR)
+            env:
+              PORT: $(PORT)
+
+          # GATE 1: exit 1 si health, catálogo o pedido fallan -> se detiene todo.
+          - script: node scripts/smoke-test.js
+            displayName: 'GATE 1 - Smoke test'
+            workingDirectory: $(Pipeline.Workspace)/app/$(APP_DIR)
+
+          - script: cat app.log || true
+            displayName: 'Log de la app'
+            workingDirectory: $(Pipeline.Workspace)/app/$(APP_DIR)
+            condition: always()
+
+  # ===================================================================
+  # STAGE 3 - LOAD TEST  (QUALITY GATE 2: SLA)
+  # ===================================================================
+  - stage: LoadTest
+    displayName: '3. Load Test (GATE 2 - SLA)'
+    dependsOn: SmokeTests
+    condition: succeeded()
+    jobs:
+      - job: Load
+        displayName: 'Prueba de carga con SLA'
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: $(NODE_VERSION)
+
+          - download: current
+            artifact: app
+
+          - script: npm ci
+            displayName: 'npm ci'
+            workingDirectory: $(Pipeline.Workspace)/app/$(APP_DIR)
+
+          - script: |
+              nohup npm start > app.log 2>&1 &
+              echo "App iniciada en segundo plano"
+            displayName: 'Arrancar la app'
+            workingDirectory: $(Pipeline.Workspace)/app/$(APP_DIR)
+            env:
+              PORT: $(PORT)
+
+          # Espera a que la app esté lista antes de cargar
+          - script: node scripts/smoke-test.js
+            displayName: 'Esperar a que la app esté lista'
+            workingDirectory: $(Pipeline.Workspace)/app/$(APP_DIR)
+
+          # GATE 2: p95 < P95_MS y error < MAX_ERROR_PCT. Si no, exit 1 -> ROJO.
+          - script: node scripts/load-test.js
+            displayName: 'GATE 2 - Load test (p95 < ${{ parameters.p95Ms }} ms, error < ${{ parameters.maxErrorPct }}%)'
+            workingDirectory: $(Pipeline.Workspace)/app/$(APP_DIR)
+            env:
+              P95_MS: ${{ parameters.p95Ms }}
+              MAX_ERROR_PCT: ${{ parameters.maxErrorPct }}
+              DURATION_S: ${{ parameters.loadDurationS }}
+              CONCURRENCY: ${{ parameters.virtualUsers }}
+
+          - script: cat app.log || true
+            displayName: 'Log de la app'
+            workingDirectory: $(Pipeline.Workspace)/app/$(APP_DIR)
+            condition: always()
+
+  # ===================================================================
+  # STAGE 4 - DEPLOY  (solo corre si AMBOS gates pasaron)
+  # ===================================================================
+  - stage: Deploy
+    displayName: '4. Deploy'
+    dependsOn: LoadTest
+    condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+    jobs:
+      - deployment: Deploy
+        displayName: 'Desplegar a Azure'
+        environment: 'tienda-produccion'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                # Reemplaza este paso por tu despliegue real (AzureWebApp@1, etc.)
+                - script: echo "Desplegando... (gates de smoke y carga en VERDE)"
+                  displayName: 'Deploy (placeholder)'
