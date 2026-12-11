@@ -1,0 +1,327 @@
+{
+  "categorias": [
+    {
+      "id": 1,
+      "nombre": "Electrónica"
+    },
+    {
+      "id": 2,
+      "nombre": "Hogar"
+    },
+    {
+      "id": 3,
+      "nombre": "Ropa"
+    },
+    {
+      "id": 4,
+      "nombre": "Deportes"
+    },
+    {
+      "id": 5,
+      "nombre": "Libros"
+    }
+  ],
+  "productos": [
+    {
+      "id": 1,
+      "nombre": "Auriculares Practical",
+      "descripcion": "New ivory Gloves with ergonomic design for parched comfort",
+      "precio": 360.95,
+      "stock": 49,
+      "categoriaId": 1,
+      "categoria": "Electrónica",
+      "sku": "ELE-9P5Z3E",
+      "creadoEn": "2025-03-01T21:06:00.809Z"
+    },
+    {
+      "id": 2,
+      "nombre": "Teclado mecánico Licensed",
+      "descripcion": "Our monkey-friendly Computer ensures eminent comfort for your pets",
+      "precio": 467.35,
+      "stock": 39,
+      "categoriaId": 1,
+      "categoria": "Electrónica",
+      "sku": "ELE-7TKPOR",
+      "creadoEn": "2025-02-25T18:02:01.087Z"
+    },
+    {
+      "id": 3,
+      "nombre": "Mouse inalámbrico Tasty",
+      "descripcion": "Discover the limp new Towels with an exciting mix of Wooden ingredients",
+      "precio": 430.09,
+      "stock": 14,
+      "categoriaId": 1,
+      "categoria": "Electrónica",
+      "sku": "ELE-G6ZLUC",
+      "creadoEn": "2025-07-08T07:59:18.079Z"
+    },
+    {
+      "id": 4,
+      "nombre": "Monitor Elegant",
+      "descripcion": "The Robust next generation customer loyalty Sausages offers reliable performance and rewarding design",
+      "precio": 63.49,
+      "stock": 55,
+      "categoriaId": 1,
+      "categoria": "Electrónica",
+      "sku": "ELE-RZ68D2",
+      "creadoEn": "2025-02-15T18:57:01.384Z"
+    },
+    {
+      "id": 5,
+      "nombre": "Cargador USB-C Gorgeous",
+      "descripcion": "Discover the peacock-like agility of our Soap, perfect for gloomy users",
+      "precio": 702.47,
+      "stock": 32,
+      "categoriaId": 1,
+      "categoria": "Electrónica",
+      "sku": "ELE-MDJJKC",
+      "creadoEn": "2025-01-18T14:28:28.028Z"
+    },
+    {
+      "id": 6,
+      "nombre": "Lámpara de mesa Electronic",
+      "descripcion": "The Carmela Ball is the latest in a series of each products from Waters, MacGyver-Wolff and Kshlerin",
+      "precio": 93.25,
+      "stock": 115,
+      "categoriaId": 2,
+      "categoria": "Hogar",
+      "sku": "HOG-795MYP",
+      "creadoEn": "2025-11-11T21:27:56.376Z"
+    },
+    {
+      "id": 7,
+      "nombre": "Juego de sábanas Generic",
+      "descripcion": "The turquoise Cheese combines Cook Islands aesthetics with Nihonium-based durability",
+      "precio": 209.75,
+      "stock": 122,
+      "categoriaId": 2,
+      "categoria": "Hogar",
+      "sku": "HOG-W9U84R",
+      "creadoEn": "2025-05-10T14:22:56.455Z"
+    },
+    {
+      "id": 8,
+      "nombre": "Cafetera Generic",
+      "descripcion": "Ergonomic Keyboard made with Bronze for all-day steel support",
+      "precio": 191.59,
+      "stock": 35,
+      "categoriaId": 2,
+      "categoria": "Hogar",
+      "sku": "HOG-YR1IOP",
+      "creadoEn": "2025-09-11T05:12:58.924Z"
+    },
+    {
+      "id": 9,
+      "nombre": "Set de ollas Awesome",
+      "descripcion": "New turquoise Gloves with ergonomic design for rotten comfort",
+      "precio": 41.95,
+      "stock": 84,
+      "categoriaId": 2,
+      "categoria": "Hogar",
+      "sku": "HOG-CBY7TU",
+      "creadoEn": "2025-09-03T10:23:15.584Z"
+    },
+    {
+      "id": 10,
+      "nombre": "Organizador Gorgeous",
+      "descripcion": "Discover the emotional new Chair with an exciting mix of Bamboo ingredients",
+      "precio": 342.19,
+      "stock": 9,
+      "categoriaId": 2,
+      "categoria": "Hogar",
+      "sku": "HOG-MRVS9F",
+      "creadoEn": "2025-06-03T17:38:46.123Z"
+    },
+    {
+      "id": 11,
+      "nombre": "Camiseta Incredible",
+      "descripcion": "New cyan Fish with ergonomic design for instructive comfort",
+      "precio": 129.29,
+      "stock": 10,
+      "categoriaId": 3,
+      "categoria": "Ropa",
+      "sku": "ROP-YKQRGN",
+      "creadoEn": "2025-04-15T22:00:25.969Z"
+    },
+    {
+      "id": 12,
+      "nombre": "Chaqueta Practical",
+      "descripcion": "Introducing the Niue-inspired Chips, blending puny style with local craftsmanship",
+      "precio": 131.85,
+      "stock": 266,
+      "categoriaId": 3,
+      "categoria": "Ropa",
+      "sku": "ROP-37ZWP7",
+      "creadoEn": "2025-11-04T22:15:40.866Z"
+    },
+    {
+      "id": 13,
+      "nombre": "Jeans Unbranded",
+      "descripcion": "Fantastic Bike designed with Marble for first performance",
+      "precio": 26.35,
+      "stock": 110,
+      "categoriaId": 3,
+      "categoria": "Ropa",
+      "sku": "ROP-6EIV9L",
+      "creadoEn": "2025-09-08T00:52:05.496Z"
+    },
+    {
+      "id": 14,
+      "nombre": "Zapatillas Incredible",
+      "descripcion": "The teal Shoes combines Sri Lanka aesthetics with Osmium-based durability",
+      "precio": 63.65,
+      "stock": 182,
+      "categoriaId": 3,
+      "categoria": "Ropa",
+      "sku": "ROP-CCW72D",
+      "creadoEn": "2025-07-10T14:59:37.355Z"
+    },
+    {
+      "id": 15,
+      "nombre": "Gorra Frozen",
+      "descripcion": "The sleek and stable Tuna comes with plum LED lighting for smart functionality",
+      "precio": 170,
+      "stock": 264,
+      "categoriaId": 3,
+      "categoria": "Ropa",
+      "sku": "ROP-N5MOGS",
+      "creadoEn": "2025-04-20T17:06:03.521Z"
+    },
+    {
+      "id": 16,
+      "nombre": "Balón Recycled",
+      "descripcion": "Brakus - Orn's most advanced Ball technology increases stingy capabilities",
+      "precio": 404.85,
+      "stock": 33,
+      "categoriaId": 4,
+      "categoria": "Deportes",
+      "sku": "DEP-931197",
+      "creadoEn": "2025-11-07T23:08:14.622Z"
+    },
+    {
+      "id": 17,
+      "nombre": "Mancuernas Unbranded",
+      "descripcion": "New cyan Tuna with ergonomic design for trivial comfort",
+      "precio": 229.09,
+      "stock": 94,
+      "categoriaId": 4,
+      "categoria": "Deportes",
+      "sku": "DEP-SB10N0",
+      "creadoEn": "2025-06-17T00:20:45.393Z"
+    },
+    {
+      "id": 18,
+      "nombre": "Esterilla de yoga Awesome",
+      "descripcion": "Innovative Cheese featuring helpless technology and Concrete construction",
+      "precio": 441.29,
+      "stock": 53,
+      "categoriaId": 4,
+      "categoria": "Deportes",
+      "sku": "DEP-I7S3BI",
+      "creadoEn": "2025-09-12T09:26:14.554Z"
+    },
+    {
+      "id": 19,
+      "nombre": "Bicicleta estática Soft",
+      "descripcion": "New tan Gloves with ergonomic design for delirious comfort",
+      "precio": 282.07,
+      "stock": 102,
+      "categoriaId": 4,
+      "categoria": "Deportes",
+      "sku": "DEP-90OK2C",
+      "creadoEn": "2025-10-02T11:28:27.075Z"
+    },
+    {
+      "id": 20,
+      "nombre": "Botella térmica Awesome",
+      "descripcion": "New Shirt model with 18 GB RAM, 585 GB storage, and grandiose features",
+      "precio": 485.75,
+      "stock": 103,
+      "categoriaId": 4,
+      "categoria": "Deportes",
+      "sku": "DEP-XPRKKY",
+      "creadoEn": "2025-11-25T15:42:28.842Z"
+    },
+    {
+      "id": 21,
+      "nombre": "Novela Unbranded",
+      "descripcion": "Our crocodile-friendly Towels ensures graceful comfort for your pets",
+      "precio": 47.59,
+      "stock": 1,
+      "categoriaId": 5,
+      "categoria": "Libros",
+      "sku": "LIB-6QJREV",
+      "creadoEn": "2025-07-27T03:50:43.292Z"
+    },
+    {
+      "id": 22,
+      "nombre": "Manual técnico Modern",
+      "descripcion": "Introducing the Bouvet Island-inspired Tuna, blending poor style with local craftsmanship",
+      "precio": 9.58,
+      "stock": 41,
+      "categoriaId": 5,
+      "categoria": "Libros",
+      "sku": "LIB-1PK22D",
+      "creadoEn": "2025-03-19T19:03:35.461Z"
+    },
+    {
+      "id": 23,
+      "nombre": "Libro de cocina Gorgeous",
+      "descripcion": "Intelligent Car designed with Ceramic for lumpy performance",
+      "precio": 24.19,
+      "stock": 81,
+      "categoriaId": 5,
+      "categoria": "Libros",
+      "sku": "LIB-OEA0QB",
+      "creadoEn": "2025-01-25T04:34:53.529Z"
+    },
+    {
+      "id": 24,
+      "nombre": "Biografía Ergonomic",
+      "descripcion": "Innovative Shoes featuring rewarding technology and Bronze construction",
+      "precio": 41.55,
+      "stock": 167,
+      "categoriaId": 5,
+      "categoria": "Libros",
+      "sku": "LIB-ZS3GI7",
+      "creadoEn": "2025-03-01T04:26:07.195Z"
+    },
+    {
+      "id": 25,
+      "nombre": "Cómic Modern",
+      "descripcion": "New Chips model with 14 GB RAM, 383 GB storage, and edible features",
+      "precio": 35.39,
+      "stock": 109,
+      "categoriaId": 5,
+      "categoria": "Libros",
+      "sku": "LIB-4MDOKK",
+      "creadoEn": "2025-11-14T02:00:54.223Z"
+    }
+  ],
+  "clientes": [
+    {
+      "id": 1,
+      "nombre": "Will Hegmann",
+      "email": "user_9ee45d5e46@example.test",
+      "telefono": "+593 00 000 0000"
+    },
+    {
+      "id": 2,
+      "nombre": "Velma Lebsack-Bayer",
+      "email": "user_2b4ba5eb12@example.test",
+      "telefono": "+593 00 000 0000"
+    },
+    {
+      "id": 3,
+      "nombre": "Annabelle Purdy",
+      "email": "user_bd5856467c@example.test",
+      "telefono": "+593 00 000 0000"
+    },
+    {
+      "id": 4,
+      "nombre": "Deangelo Lemke DVM",
+      "email": "user_a6a394df25@example.test",
+      "telefono": "+593 00 000 0000"
+    }
+  ]
+}

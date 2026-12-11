@@ -8,7 +8,16 @@
     "carga": "node tests/carga-simple.js",
     "todo": "node tests/smoke-api.js && node tests/carga-simple.js"
   },
-  "keywords": ["qa", "azure", "devops", "pipelines", "load-testing"],
+  "keywords": [
+    "qa",
+    "azure",
+    "devops",
+    "pipelines",
+    "load-testing"
+  ],
   "author": "Lite Thinking University of Technology",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@faker-js/faker": "^10.6.0"
+  }
 }

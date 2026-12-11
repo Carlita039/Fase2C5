@@ -1,10 +1,14 @@
 // generar-datos.js
 // Genera db.json (catálogo de la tienda) de forma 100% reproducible.
 // Uso:  npm install  &&  node generar-datos.js
-const fs = require('fs');
-const path = require('path');
-const crypto = require('crypto');
-const { faker } = require('@faker-js/faker');
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { faker } from '@faker-js/faker';
+
+// En módulos ES no existe __dirname: se reconstruye así.
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // ---------- 1. Semilla fija ----------
 // Misma semilla + misma versión de faker = mismos datos en cualquier máquina.
